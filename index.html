@@ -3,129 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teste: qual Exu e qual Pombagira combinam com você?</title>
-<meta name="description" content="Teste grátis de afinidade: descubra 1 Exu e 1 Pombagira que combinam com o seu jeito. 7 perguntas, resultado na hora, em pixel art.">
+<meta name="theme-color" content="#0b0a10">
+<title>Teste grátis: qual Exu e qual Pombagira combinam com você?</title>
+<meta name="description" content="7 perguntas, 2 minutos, resultado na hora: descubra 1 Exu e 1 Pombagira que combinam com o seu jeito. Sem cadastro.">
 <meta property="og:title" content="Qual Exu e qual Pombagira combinam com você?">
-<meta property="og:description" content="Teste grátis de afinidade, em 7 perguntas. Resultado na hora.">
+<meta property="og:description" content="Teste grátis em 7 perguntas. Resultado na hora, com retrato em pixel art.">
 <meta property="og:image" content="https://razartmoon-cmd.github.io/teste-guardioes/img/capa.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-@font-face { font-family: "PS2"; src: url("fontes/PressStart2P.ttf"); }
+@font-face { font-family: "PS2"; src: url("fontes/PressStart2P.ttf"); font-display: swap; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #0b0a10; color: #eee3d2; font: 17px/1.55 Georgia, serif; }
-.tela { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
-h1, h2, h3, .btn, .k, .tag, .pg-n, .selo b, .preco, .num { font-family: "PS2", monospace; font-weight: normal; }
-h1 { font-size: 19px; line-height: 1.5; color: #ffcf6a; text-shadow: 3px 3px 0 #520c1a; margin: 18px 0 12px; }
-h2 { font-size: 14px; line-height: 1.6; color: #ffcf6a; margin: 38px 0 14px; }
-h3 { font-size: 11px; line-height: 1.6; color: #ff8a7a; margin: 0 0 8px; }
-.pergunta-t { margin-top: 0; }
-.k { font-size: 10px; color: #e0475a; letter-spacing: .05em; }
-.capa { width: 100%; aspect-ratio: 9/12; object-fit: cover; object-position: center 30%; image-rendering: pixelated; border: 3px solid #3a1420; display: block; }
-.btn { display: block; width: 100%; padding: 16px 12px; margin: 10px 0; font-size: 11px; line-height: 1.6; text-align: left; color: #eee3d2; background: #1a1520; border: 3px solid #3a2a40; cursor: pointer; box-shadow: 4px 4px 0 #000; text-decoration: none; }
-.btn:hover, .btn:focus { border-color: #e0475a; outline: none; }
-.btn.prim { background: #8a1622; border-color: #e0475a; text-align: center; color: #fff4dc; font-size: 12px; }
-.btn.prim:hover { background: #a81c2a; }
-.btn.sec { text-align: center; background: transparent; }
-.selos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 4px; text-align: center; font-size: 12px; color: #b8a8b8; }
-.selo b { display: block; font-size: 10px; color: #ffcf6a; margin-bottom: 4px; }
-.barra { height: 8px; background: #241c28; margin: 4px 0 18px; }
-.barra i { display: block; height: 100%; background: #e0475a; width: 0; transition: width .3s; }
-.pg-n { font-size: 10px; color: #9a8aa0; }
-.passos { counter-reset: p; }
-.passo { display: grid; grid-template-columns: 38px 1fr; gap: 10px; margin: 12px 0; }
-.num { width: 34px; height: 34px; background: #8a1622; color: #fff4dc; font-size: 13px; display: grid; place-items: center; box-shadow: 3px 3px 0 #000; }
+body { margin: 0; background: #0b0a10; color: #f1e7d8; font: 17px/1.6 Georgia, serif; }
+.tela { max-width: 520px; margin: 0 auto; padding: 20px 18px 110px; }
+h1, h2, h3, .btn, .k, .tag, .pg-n, .selo b, .preco, .num, .chips span, .saud, .cad { font-family: "PS2", monospace; font-weight: normal; }
+h1 { font-size: 20px; line-height: 1.5; color: #ffcf6a; text-shadow: 3px 3px 0 #520c1a; margin: 18px 0 12px; }
+h2 { font-size: 15px; line-height: 1.6; color: #ffcf6a; margin: 40px 0 14px; }
+h3 { font-size: 12px; line-height: 1.6; color: #ff8a7a; margin: 6px 0 8px; }
+p { margin: 10px 0; }
+b, strong { color: #fff4dc; }
+.k { font-size: 11px; color: #ff5a6c; letter-spacing: .05em; }
+.sub { font-size: 18px; }
+.capa { width: 100%; aspect-ratio: 9/11; object-fit: cover; object-position: center 32%; image-rendering: pixelated; border: 3px solid #3a1420; display: block; }
+.btn { display: block; width: 100%; padding: 17px 12px; margin: 10px 0; font-size: 12px; line-height: 1.6; text-align: left; color: #f1e7d8; background: #1a1520; border: 3px solid #3a2a40; cursor: pointer; box-shadow: 4px 4px 0 #000; text-decoration: none; transition: transform .08s; }
+.btn:hover, .btn:focus-visible { border-color: #ff5a6c; outline: none; }
+.btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+.btn.prim { background: #a3192a; border-color: #ff5a6c; text-align: center; color: #fff; font-size: 13px; }
+.btn.prim:hover { background: #bf2033; }
+.btn.sec { text-align: center; background: transparent; font-size: 11px; }
+.btn.link { background: none; border: none; box-shadow: none; text-align: center; color: #ffcf6a; font-size: 11px; text-decoration: underline; padding: 8px; }
+.pulsa { animation: pulsa 2.2s infinite; }
+@keyframes pulsa { 0%, 100% { box-shadow: 4px 4px 0 #000; } 50% { box-shadow: 4px 4px 0 #000, 0 0 0 5px rgba(255, 90, 108, .25); } }
+.micro { text-align: center; font-size: 14px; color: #b9a9b9; margin: 2px 0 8px; }
+.selos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 14px 0 4px; text-align: center; font-size: 13px; color: #b9a9b9; }
+.selo b { display: block; font-size: 13px; color: #ffcf6a; margin-bottom: 5px; }
+.amigo { background: #2a1220; border: 3px solid #a3192a; padding: 12px 14px; margin: 0 0 14px; font-size: 16px; }
+.barra { height: 10px; background: #241c28; margin: 6px 0 18px; }
+.barra i { display: block; height: 100%; background: #ff5a6c; width: 0; transition: width .3s; }
+.pg-n { font-size: 11px; color: #a898ae; }
+.voltar { font: 11px "PS2", monospace; color: #a898ae; background: none; border: 0; padding: 8px 0; cursor: pointer; }
+.passo { display: grid; grid-template-columns: 40px 1fr; gap: 12px; margin: 12px 0; align-items: start; }
+.num { width: 36px; height: 36px; background: #a3192a; color: #fff; font-size: 13px; display: grid; place-items: center; box-shadow: 3px 3px 0 #000; }
 .passo p { margin: 0; }
 .galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
 .galeria img { width: 100%; aspect-ratio: 9/13; object-fit: cover; object-position: center 30%; image-rendering: pixelated; display: block; border: 2px solid #241c28; }
+.legenda { font-size: 14px; color: #a898ae; text-align: center; margin-top: 8px; }
 .par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
-.card { background: #15111b; border: 3px solid #3a2a40; }
+.card { background: #15111b; border: 3px solid #3a2a40; animation: surge .6s both; }
+.card:nth-child(2) { animation-delay: .25s; }
+@keyframes surge { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .card img { width: 100%; display: block; image-rendering: pixelated; aspect-ratio: 9/14; object-fit: cover; object-position: center 35%; }
-.card .tag { font-size: 9px; line-height: 1.6; padding: 8px 8px 10px; color: #ffcf6a; }
-.bloco { background: #15111b; border-left: 4px solid #e0475a; padding: 14px; margin: 14px 0; }
-.bloco b { color: #ffcf6a; }
-.bloco p { margin: 8px 0; }
+.card .tag { font-size: 10px; line-height: 1.6; padding: 8px 8px 10px; color: #ffcf6a; }
+.bloco { background: #15111b; border-left: 4px solid #ff5a6c; padding: 14px; margin: 14px 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-.chips span { font: 9px/1 "PS2", monospace; padding: 7px 8px; background: #2a1520; color: #ffcf6a; border: 2px solid #5a2030; }
+.chips span { font-size: 10px; line-height: 1; padding: 8px 9px; background: #2a1520; color: #ffcf6a; border: 2px solid #5a2030; }
 .check { list-style: none; padding: 0; margin: 8px 0; }
-.check li { padding: 5px 0 5px 26px; position: relative; }
-.check li::before { content: "■"; position: absolute; left: 4px; color: #e0475a; }
+.check li { padding: 6px 0 6px 28px; position: relative; }
+.check li::before { content: "■"; position: absolute; left: 4px; color: #ff5a6c; }
+.check.nao li::before { content: "✕"; color: #8a7a8a; }
 .ficha { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
-.ficha td { padding: 5px 4px; border-bottom: 1px solid #2c2234; vertical-align: top; }
-.ficha td:first-child { font: 9px/1.8 "PS2", monospace; color: #ff8a7a; width: 70px; }
-.saud { font: 10px/1.7 "PS2", monospace; color: #e0475a; margin: 4px 0 6px; }
-.trava { position: relative; margin-top: 10px; padding: 12px; border: 2px dashed #5a2030; background: #120d16; }
-.trava ul { margin: 0; padding-left: 20px; color: #8f8098; filter: blur(.4px); }
-.trava .cad { font: 9px/1.6 "PS2", monospace; color: #ffcf6a; margin-bottom: 8px; }
-.aviso { font-size: 14px; color: #b8a8b8; border: 2px dashed #3a2a40; padding: 10px 12px; margin: 18px 0; }
-.oferta { background: #1d0f14; border: 3px solid #8a1622; padding: 16px; margin: 22px 0 8px; box-shadow: 6px 6px 0 #000; }
-.oferta p { margin: 8px 0; }
-.amostra { width: 100%; display: block; border: 3px solid #3a2a40; margin: 10px 0; }
-.preco { color: #ffcf6a; font-size: 22px; text-align: center; margin: 14px 0 2px; text-shadow: 3px 3px 0 #520c1a; }
-.preco-s { text-align: center; font-size: 14px; color: #b8a8b8; margin: 0 0 6px; }
-.garantia { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; font-size: 14px; color: #cbbcc8; margin-top: 10px; }
-.garantia .num { width: 40px; height: 40px; font-size: 11px; background: #2a5a2a; }
+.ficha td { padding: 6px 4px; border-bottom: 1px solid #2c2234; vertical-align: top; }
+.ficha td:first-child { font: 10px/1.8 "PS2", monospace; color: #ff8a7a; width: 74px; }
+.saud { font-size: 11px; line-height: 1.7; color: #ff5a6c; margin: 4px 0 6px; }
+.trava { margin-top: 12px; padding: 12px; border: 2px dashed #5a2030; background: #120d16; }
+.trava ul { margin: 6px 0 0; padding-left: 4px; list-style: none; color: #9a8aa3; }
+.trava li::before { content: "🔒 "; }
+.trava .cad { font-size: 10px; line-height: 1.6; color: #ffcf6a; }
+.aviso { font-size: 14px; color: #b9a9b9; border: 2px dashed #3a2a40; padding: 10px 12px; margin: 18px 0; }
+.oferta { background: #1d0f14; border: 3px solid #a3192a; padding: 16px; margin: 26px 0 8px; box-shadow: 6px 6px 0 #000; }
+.dif { display: grid; gap: 10px; margin: 12px 0; }
+.dif div { background: #15111b; border: 2px solid #3a2a40; padding: 12px; }
+.dif b { display: block; font: 11px/1.6 "PS2", monospace; color: #ffcf6a; margin-bottom: 4px; }
+.amostra { width: 100%; display: block; border: 3px solid #3a2a40; margin: 10px 0 4px; }
+.caixa-preco { background: #120a0e; border: 2px solid #5a2030; padding: 14px; margin: 16px 0 6px; text-align: center; }
+.preco { color: #ffcf6a; font-size: 26px; margin: 6px 0; text-shadow: 3px 3px 0 #520c1a; }
+.garantia { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; font-size: 15px; color: #d3c4d0; margin-top: 12px; text-align: left; }
+.garantia .num { width: 42px; height: 42px; font-size: 12px; background: #2a6a3a; }
 details { background: #15111b; border: 2px solid #2c2234; margin: 8px 0; padding: 0 12px; }
-summary { cursor: pointer; padding: 12px 0; font-weight: bold; color: #ffcf6a; }
+summary { cursor: pointer; padding: 13px 0; font-weight: bold; color: #ffcf6a; }
 details p { margin: 0 0 12px; }
+.fixo { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(11, 10, 16, .96); border-top: 3px solid #a3192a; padding: 10px 14px; display: flex; gap: 12px; align-items: center; justify-content: center; transform: translateY(110%); transition: transform .3s; z-index: 9; }
+.fixo.on { transform: none; }
+.fixo .txt { font-size: 13px; line-height: 1.3; max-width: 190px; }
+.fixo .txt b { font: 12px "PS2", monospace; color: #ffcf6a; }
+.fixo .btn { width: auto; margin: 0; padding: 13px 14px; font-size: 11px; }
+#calculando { text-align: center; padding-top: 30vh; }
+#calculando .k { font-size: 12px; line-height: 2; }
+.pontos i { display: inline-block; width: 12px; height: 12px; margin: 14px 5px; background: #ff5a6c; animation: pisca 1s infinite; }
+.pontos i:nth-child(2) { animation-delay: .2s; } .pontos i:nth-child(3) { animation-delay: .4s; }
+@keyframes pisca { 50% { opacity: .2; } }
 .miud { font-size: 13px; color: #8a7a8a; text-align: center; margin-top: 28px; }
+.nome { font-family: Georgia, serif !important; font-weight: bold; text-shadow: none; }
+h1.nome { font-size: 25px; line-height: 1.25; text-shadow: 2px 2px 0 #520c1a; }
+.card .tag.nome { font-size: 15px; line-height: 1.3; }
+.saud.nome { font-size: 16px; font-style: italic; }
+.trava .cad { font: bold 15px Georgia, serif; }
 [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <main class="tela">
 
+<!-- ============ INÍCIO ============ -->
 <section id="inicio">
-  <img class="capa" src="img/capa.jpg" alt="Exu e Pombagira em pixel art numa encruzilhada vermelha">
+  <div class="amigo" id="amigo" hidden></div>
+  <img class="capa" src="img/capa.jpg" alt="Exu e Pombagira em pixel art numa encruzilhada vermelha" fetchpriority="high">
   <h1>Qual Exu e qual Pombagira combinam com você?</h1>
-  <p>Responda 7 perguntas sobre o seu jeito de ser. No fim, você conhece <b>1 Exu e 1 Pombagira</b> cujas histórias mais combinam com a sua energia, com o seu ponto forte e o seu desafio.</p>
-  <button class="btn prim" onclick="comecar()">FAZER O TESTE GRÁTIS</button>
+  <p class="sub">Responda 7 perguntas sobre o seu jeito de ser e descubra <b>1 Exu e 1 Pombagira</b> cujas histórias mais combinam com a sua energia.</p>
+  <button class="btn prim pulsa" onclick="comecar()">FAZER O TESTE GRÁTIS</button>
+  <p class="micro">Leva 2 minutos. Sem cadastro, sem e-mail.</p>
+  <button class="btn link" id="bMeu" onclick="verMeu()" hidden>VER O MEU RESULTADO DE NOVO</button>
   <div class="selos">
     <div class="selo"><b>7</b>perguntas</div>
     <div class="selo"><b>2</b>minutos</div>
     <div class="selo"><b>24</b>guardiões</div>
-    <div class="selo"><b>0</b>cadastro</div>
+    <div class="selo"><b>R$0</b>grátis</div>
   </div>
 
+  <h2>O que você vai descobrir</h2>
+  <ul class="check">
+    <li>O seu <b>traço mais forte</b>, entre cinco: caminhos, calunga, noite, fogo ou palavra</li>
+    <li>O seu <b>ponto forte</b> e o seu <b>desafio</b></li>
+    <li><b>1 Exu e 1 Pombagira</b> que combinam com você, com retrato em pixel art, saudação e ficha</li>
+  </ul>
+
   <h2>Como funciona</h2>
-  <div class="passos">
-    <div class="passo"><div class="num">1</div><p><b>Responda com sinceridade.</b> São perguntas sobre o seu jeito, não existe resposta certa.</p></div>
-    <div class="passo"><div class="num">2</div><p><b>Veja o seu resultado na hora:</b> o seu traço mais forte, um Exu e uma Pombagira, com retrato em pixel art.</p></div>
-    <div class="passo"><div class="num">3</div><p><b>Se quiser ir além,</b> o ebook conta a história completa dos dois, e dos outros 22, com fontes.</p></div>
-  </div>
+  <div class="passo"><div class="num">1</div><p><b>Responda com sinceridade.</b> São perguntas sobre o seu jeito. Não existe resposta certa.</p></div>
+  <div class="passo"><div class="num">2</div><p><b>Veja o resultado na hora,</b> com o seu traço e os seus dois guardiões.</p></div>
+  <div class="passo"><div class="num">3</div><p><b>Se quiser ir além,</b> o ebook conta a história completa dos dois e dos outros 22, com fontes.</p></div>
 
   <h2>Os 24 guardiões do teste</h2>
   <div class="galeria" id="galeria"></div>
-
-  <h2>Quem são Exus e Pombagiras?</h2>
-  <div class="bloco"><b>Exus</b><p>Na Umbanda e na Quimbanda, são guardiões dos caminhos, das porteiras e da calunga. Por muito tempo foram confundidos com o diabo, uma leitura antiga que os estudos de hoje criticam.</p></div>
-  <div class="bloco"><b>Pombagiras</b><p>São a força feminina da esquerda: donas da encruzilhada e da gargalhada, conselheiras nos assuntos do coração. A fama de "mulher perdida" vem de uma moral antiga, não da entidade.</p></div>
+  <p class="legenda">Cada um com retrato exclusivo em pixel art. Qual será o seu?</p>
   <button class="btn prim" onclick="comecar()">DESCOBRIR OS MEUS</button>
 
+  <h2>Quem são Exus e Pombagiras?</h2>
+  <div class="bloco"><b>Exus.</b> Na Umbanda e na Quimbanda, são guardiões dos caminhos, das porteiras e da calunga. Por muito tempo foram confundidos com o diabo, uma leitura antiga que os estudos de hoje criticam.</div>
+  <div class="bloco"><b>Pombagiras.</b> São a força feminina da esquerda: donas da encruzilhada e da gargalhada, conselheiras nos assuntos do coração. A fama de "mulher perdida" vem de uma moral antiga, não da entidade.</div>
+
   <h2>Perguntas frequentes</h2>
-  <details><summary>O teste é grátis mesmo?</summary><p>Sim. Não pede cadastro, e-mail nem cartão. É só responder.</p></details>
+  <details><summary>O teste é grátis mesmo?</summary><p>Sim. Não pede cadastro, e-mail nem cartão.</p></details>
   <details><summary>O teste diz qual é o meu guia?</summary><p>Não. Ele mostra com quais histórias da tradição o seu jeito de ser mais combina. Quem caminha com você é a gira que mostra, com a orientação da sua casa.</p></details>
   <details><summary>Como o resultado é calculado?</summary><p>Cada resposta soma pontos em cinco traços: caminhos, calunga, noite, fogo e palavra. O Exu e a Pombagira do resultado são os que a tradição mais liga aos seus traços.</p></details>
-  <details><summary>Posso refazer?</summary><p>Pode, quantas vezes quiser.</p></details>
+  <details><summary>Posso refazer?</summary><p>Pode, quantas vezes quiser. O seu último resultado fica guardado neste aparelho.</p></details>
+  <button class="btn prim" onclick="comecar()">FAZER O TESTE AGORA</button>
 </section>
 
+<!-- ============ PERGUNTAS ============ -->
 <section id="pergunta" hidden>
+  <button class="voltar" id="bVoltar" onclick="voltar()">◀ VOLTAR</button>
   <div class="pg-n" id="pgN"></div>
   <div class="barra"><i id="barra"></i></div>
-  <h2 class="pergunta-t" id="pgT"></h2>
+  <h2 style="margin-top:0" id="pgT"></h2>
   <div id="ops"></div>
 </section>
 
+<section id="calculando" hidden>
+  <div class="k" id="calcT">CRUZANDO AS SUAS RESPOSTAS</div>
+  <div class="pontos"><i></i><i></i><i></i></div>
+</section>
+
+<!-- ============ RESULTADO ============ -->
 <section id="resultado" hidden>
   <div class="k">SEU RESULTADO</div>
-  <h1 id="rTit"></h1>
-  <div class="par">
-    <div class="card"><img id="rExI" alt=""><div class="tag" id="rExN"></div></div>
-    <div class="card"><img id="rPgI" alt=""><div class="tag" id="rPgN"></div></div>
+  <h1 class="nome" id="rTit"></h1>
+  <div class="par" id="rPar">
+    <div class="card"><img id="rExI" alt=""><div class="tag nome" id="rExN"></div></div>
+    <div class="card"><img id="rPgI" alt=""><div class="tag nome" id="rPgN"></div></div>
   </div>
+  <a class="btn link" href="#oferta" onclick="track('pulou-para-oferta')">LER A HISTÓRIA COMPLETA DOS DOIS ↓</a>
 
   <div class="bloco">
     <div class="k">SEU TRAÇO MAIS FORTE</div>
-    <h3 id="rArq" style="margin-top:8px"></h3>
+    <h3 id="rArq"></h3>
     <div class="chips" id="rChips"></div>
     <p id="rDesc"></p>
     <p id="rForca"></p>
@@ -141,62 +192,101 @@ details p { margin: 0 0 12px; }
   <div class="bloco" id="rEx"></div>
   <div class="bloco" id="rPg"></div>
 
+  <!-- ============ OFERTA ============ -->
   <div class="oferta" id="oferta">
-    <div class="k">E AGORA?</div>
-    <h2 style="margin-top:10px" id="oTit"></h2>
-    <p>Na internet, o que se fala sobre Exus e Pombagiras está espalhado, cheio de contradição e, muitas vezes, de medo e preconceito. É difícil saber em que acreditar.</p>
-    <p>O ebook <b>Guardiões da Encruzilhada</b> junta tudo num lugar só, em linguagem simples e <b>com as fontes de cada informação</b>: estudos de antropólogos e historiadores e o que contam os terreiros. Nada inventado, e com respeito a cada casa.</p>
-    <img class="amostra" src="img/amostra.jpg" alt="Duas páginas do ebook: o retrato e a ficha de Exu Tranca-Ruas">
-    <b>O que você recebe:</b>
+    <div class="k">O SEU RESULTADO É SÓ O COMEÇO</div>
+    <h2 class="nome" style="margin-top:10px;font-size:21px;line-height:1.3" id="oTit"></h2>
+    <p>Na internet, o que se fala sobre Exus e Pombagiras está espalhado, cheio de contradição e, muitas vezes, de medo e preconceito. Um site diz uma coisa, outro diz o contrário, e fica difícil saber em que acreditar.</p>
+    <p>O ebook <b>Guardiões da Encruzilhada</b> junta tudo num lugar só, em linguagem simples, com a fonte de cada informação. Nada inventado, e com respeito a cada casa.</p>
+
+    <div class="dif">
+      <div><b>84 FONTES</b>Estudos de antropólogos, sociólogos e historiadores, além do que contam os terreiros. Todas listadas com link no fim do livro.</div>
+      <div><b>27 RETRATOS EXCLUSIVOS</b>Cada guardião em pixel art de corpo inteiro, no seu cenário. Você não vai achar essas imagens em outro lugar.</div>
+      <div><b>SEM MEDO E SEM PROMESSA</b>Nada de "amarração" nem promessa de resultado. É conhecimento, para você chegar na gira sabendo com quem está falando.</div>
+    </div>
+
+    <img class="amostra" src="img/amostra.jpg" alt="Duas páginas do ebook: o retrato e a ficha de Exu Tranca-Ruas" loading="lazy">
+    <p class="legenda">Páginas reais do ebook: retrato e ficha de Exu Tranca-Ruas.</p>
+
+    <h3 style="margin-top:18px">O QUE VOCÊ RECEBE</h3>
     <ul class="check">
       <li id="oCap"></li>
-      <li>Os 12 Exus e as 12 Pombagiras mais conhecidos, cada um com retrato de corpo inteiro em pixel art</li>
+      <li>Os 12 Exus e as 12 Pombagiras mais conhecidos, cada um com retrato de página inteira</li>
       <li>Ficha de cada um: saudação, cores, dia, lugar e símbolos</li>
       <li>Quem é, onde trabalha, como chega na gira e o que dizem os estudiosos</li>
       <li>"Não confundir": os mitos mais comuns, desfeitos</li>
       <li>Bônus: Zé Pilintra, Exu Mirim e Pombagira Menina</li>
-      <li>Glossário e a lista completa de fontes, com links</li>
+      <li>Abertura sobre quem são Exu e Pombagira, glossário e todas as fontes</li>
     </ul>
-    <p class="preco-s">PDF ilustrado de 105 páginas. Você lê no celular hoje mesmo.</p>
-    <div class="preco">R$ 19,90</div>
-    <p class="preco-s">pagamento único</p>
-    <a class="btn prim comprar" href="LINK_CHECKOUT">QUERO CONHECER OS MEUS GUARDIÕES</a>
-    <div class="garantia"><div class="num">7</div><div>dias de garantia: se não gostar, você pede o dinheiro de volta pela plataforma de pagamento.</div></div>
-    <p class="preco-s" style="margin-top:12px">Primeira vez num terreiro? No pagamento, você pode incluir o guia <b>Sua Primeira Gira</b> por mais R$ 9,90.</p>
+
+    <h3 style="margin-top:18px">É PARA VOCÊ SE...</h3>
+    <ul class="check">
+      <li>tem curiosidade sobre a esquerda e quer entender sem medo</li>
+      <li>já frequenta um terreiro e quer conhecer os nomes que ouve na gira</li>
+      <li>quer informação séria, com fonte, e não boato</li>
+    </ul>
+    <h3>NÃO É PARA VOCÊ SE...</h3>
+    <ul class="check nao">
+      <li>procura feitiço, amarração ou "trabalho" pronto</li>
+      <li>espera que um livro substitua a sua casa</li>
+    </ul>
+
+    <div class="caixa-preco">
+      <div class="k">PDF ILUSTRADO · 105 PÁGINAS</div>
+      <div class="preco">R$ 19,90</div>
+      <p class="micro" style="margin:0">pagamento único · menos de 83 centavos por guardião</p>
+      <a class="btn prim pulsa comprar" href="LINK_CHECKOUT" onclick="track('clicou-comprar')">QUERO O MEU EBOOK AGORA</a>
+      <p class="micro">Pagamento seguro pela plataforma. O PDF chega no seu e-mail assim que o pagamento é confirmado, e você lê no celular hoje mesmo.</p>
+      <div class="garantia"><div class="num">7</div><div><b>Dias de garantia.</b> Se não gostar, peça o dinheiro de volta pela plataforma, sem precisar explicar.</div></div>
+    </div>
+    <p class="micro">Primeira vez num terreiro? No pagamento você pode incluir o guia <b>Sua Primeira Gira</b> por mais R$ 9,90.</p>
+
+    <h3 style="margin-top:22px">DÚVIDAS ANTES DE COMPRAR</h3>
+    <details><summary>Como eu recebo?</summary><p>É um PDF. Depois do pagamento, a plataforma envia o acesso para o seu e-mail. Abre no celular, no tablet ou no computador.</p></details>
+    <details><summary>Preciso ser de terreiro para entender?</summary><p>Não. O livro foi escrito para quem está chegando agora, com glossário, e também para quem já frequenta e quer conhecer melhor.</p></details>
+    <details><summary>O livro ensina trabalho ou amarração?</summary><p>Não. É um guia de conhecimento sobre quem são esses guardiões, sem receitas e sem promessas.</p></details>
+    <details><summary>E se o que a minha casa ensina for diferente?</summary><p>Vale o que a sua casa ensina. O livro mostra as versões da tradição e dos estudos e repete: cada casa tem seus fundamentos.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias para pedir o dinheiro de volta pela própria plataforma de pagamento.</p></details>
+    <a class="btn prim comprar" href="LINK_CHECKOUT" onclick="track('clicou-comprar')">QUERO O EBOOK POR R$ 19,90</a>
   </div>
 
   <p class="aviso">Este teste mostra afinidade de personalidade com as histórias da tradição. Ele não diz quais entidades acompanham você e não substitui o terreiro. Cada casa tem seus fundamentos.</p>
-  <button class="btn sec" onclick="compartilhar()" id="bShare">COMPARTILHAR RESULTADO</button>
+  <button class="btn sec" onclick="compartilhar()" id="bShare">COMPARTILHAR MEU RESULTADO</button>
   <button class="btn sec" onclick="comecar()">REFAZER O TESTE</button>
 </section>
 
-<p class="miud">Pixel art e textos do canal. Sem cadastro, sem e-mail. Laroyê!</p>
+<p class="miud">Pixel art e textos do canal. Laroyê!</p>
 </main>
+
+<div class="fixo" id="fixo">
+  <div class="txt"><b>R$ 19,90</b><br><span id="fixoT">Os capítulos completos dos seus guardiões</span></div>
+  <a class="btn prim comprar" href="LINK_CHECKOUT" onclick="track('clicou-comprar-barra')">QUERO</a>
+</div>
 
 <script>
 // Traços: 0 caminhos, 1 calunga, 2 noite, 3 fogo, 4 palavra
 const TRACOS = [
-  { nome: "Caminhos", arq: "Abre-Caminhos", chips: ["Movimento", "Decisão", "Portas abertas"],
-    desc: "Você é de movimento. Decide, abre portas e não gosta de ficar esperando a vida acontecer. É o traço das encruzilhadas e das estradas.",
+  { arq: "Abre-Caminhos", chips: ["Movimento", "Decisão", "Portas abertas"],
+    desc: "Você é de movimento. Decide, abre portas e não gosta de esperar a vida acontecer. É o traço das encruzilhadas e das estradas.",
     forca: "Sua força: não ter medo de escolher um caminho quando todo mundo trava.",
     desafio: "Seu desafio: a pressa às vezes faz você largar as coisas antes de elas darem fruto.",
     check: ["A rotina cansa você rápido", "Já mudou de rumo de uma hora para outra", "Quando o grupo trava, é você quem decide", "Detesta ficar parado esperando"] },
-  { nome: "Calunga", arq: "Alma Antiga", chips: ["Transformação", "Recomeço", "Verdade"],
+  { arq: "Alma Antiga", chips: ["Transformação", "Recomeço", "Verdade"],
     desc: "Você encara o fim dos ciclos sem fugir e sabe recomeçar de pé. É o traço da calunga, o cemitério sagrado da tradição.",
     forca: "Sua força: transformar perda em aprendizado.",
     desafio: "Seu desafio: você carrega mais peso do que mostra.",
     check: ["Já passou por perdas que mudaram você", "Prefere uma verdade dura a uma mentira bonita", "As pessoas procuram você nas horas difíceis", "Gosta de lugares antigos e silenciosos"] },
-  { nome: "Noite", arq: "Olhar da Noite", chips: ["Mistério", "Intuição", "Discrição"],
+  { arq: "Olhar da Noite", chips: ["Mistério", "Intuição", "Discrição"],
     desc: "Você observa antes de falar e confia no que sente. É o traço da noite e do mistério.",
     forca: "Sua força: enxergar o que os outros não percebem.",
     desafio: "Seu desafio: você se fecha tanto que nem sempre deixa ser conhecido.",
     check: ["Seus pressentimentos costumam acertar", "Fala pouco e observa muito", "Sente-se em casa de madrugada", "Guarda segredos como ninguém"] },
-  { nome: "Fogo", arq: "Coração de Fogo", chips: ["Coragem", "Intensidade", "Lealdade"],
+  { arq: "Coração de Fogo", chips: ["Coragem", "Intensidade", "Lealdade"],
     desc: "Você é intenso e não foge de uma briga justa. É o traço do fogo e da força.",
     forca: "Sua força: não recuar quando a coisa aperta.",
     desafio: "Seu desafio: o pavio curto às vezes queima quem está perto.",
     check: ["Não leva desaforo para casa", "Defende quem ama com unhas e dentes", "Sente tudo em dobro", "Prefere resolver na hora"] },
-  { nome: "Palavra", arq: "Palavra de Ouro", chips: ["Charme", "Conversa", "Elegância"],
+  { arq: "Palavra de Ouro", chips: ["Charme", "Conversa", "Elegância"],
     desc: "Você conquista pela conversa, pelo charme e pelo bom trato. É o traço da palavra mansa e da sedução.",
     forca: "Sua força: com a palavra certa, você convence, acalma e conquista.",
     desafio: "Seu desafio: às vezes agrada todo mundo e esquece de si.",
@@ -229,14 +319,29 @@ const POMBAGIRAS = [{"s":"maria-padilha","n":"Pombagira Maria Padilha","t":[1,0,
 let resp = [], i = 0;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-// galeria da página inicial
+const acha = s => [...EXUS, ...POMBAGIRAS].find(e => e.s === s);
+// medição: funciona quando houver uma conta de estatísticas (GoatCounter); sem ela, não faz nada
+function track(ev) { try { window.goatcounter && window.goatcounter.count({ path: "evento-" + ev, title: ev, event: true }); } catch (e) {} }
+
 $("galeria").innerHTML = [...EXUS, ...POMBAGIRAS].map(e => `<img src="img/${e.s}.jpg" alt="${esc(e.n)}" title="${esc(e.n)}" loading="lazy">`).join("");
 // sem link da loja ainda: os botões viram "em breve"
 for (const a of document.querySelectorAll(".comprar")) if (a.getAttribute("href").startsWith("LINK_")) {
-  a.removeAttribute("href"); a.textContent = "EM BREVE"; a.style.opacity = .6;
+  a.removeAttribute("href"); a.textContent = "EM BREVE"; a.style.opacity = .6; a.classList.remove("pulsa");
 }
-function mostra(s) { for (const x of ["inicio", "pergunta", "resultado"]) $(x).hidden = x !== s; scrollTo(0, 0); }
-function comecar() { resp = []; i = 0; pergunta(); }
+// link compartilhado (#exu+pombagira): mostra o resultado do amigo como convite
+(function () {
+  const [a, b] = decodeURIComponent(location.hash.slice(1)).split("+");
+  const ex = acha(a), pg = acha(b);
+  if (ex && pg && localStorage.getItem("guardioes") !== location.hash.slice(1)) {
+    $("amigo").innerHTML = `Um amigo fez o teste e deu <b>${esc(ex.n)}</b> e <b>${esc(pg.n)}</b>. Qual será o seu?`;
+    $("amigo").hidden = false;
+  }
+  if (localStorage.getItem("guardioes")) $("bMeu").hidden = false;
+})();
+
+function mostra(s) { for (const x of ["inicio", "pergunta", "calculando", "resultado"]) $(x).hidden = x !== s; scrollTo(0, 0); $("fixo").classList.remove("on"); }
+function comecar() { resp = []; i = 0; track("inicio"); pergunta(); }
+function voltar() { if (i === 0) return mostra("inicio"); i--; resp.pop(); pergunta(); }
 function pergunta() {
   mostra("pergunta");
   const [t, ops] = PERGUNTAS[i];
@@ -248,9 +353,15 @@ function pergunta() {
   for (const k of ord) {
     const b = document.createElement("button");
     b.className = "btn"; b.textContent = ops[k];
-    b.onclick = () => { resp.push(k); i++; i < PERGUNTAS.length ? pergunta() : resultado(); };
+    b.onclick = () => { resp.push(k); i++; i < PERGUNTAS.length ? pergunta() : calcular(); };
     $("ops").appendChild(b);
   }
+}
+function calcular() {
+  mostra("calculando");
+  const fases = ["CRUZANDO AS SUAS RESPOSTAS", "ABRINDO OS CAMINHOS", "PRONTO!"];
+  fases.forEach((f, k) => setTimeout(() => $("calcT").textContent = f, k * 700));
+  setTimeout(resultado, 2100);
 }
 function melhor(lista, v) {
   const n = a => Math.hypot(...a);
@@ -263,16 +374,12 @@ function melhor(lista, v) {
 }
 function guardiao(e) {
   const linhas = [["Cores", e.cores], ["Dia", e.dia], ["Lugar", e.lugar]].filter(x => x[1]);
-  return `<b>${esc(e.n)}</b><div class="saud">${esc(e.sau)}</div>` +
+  return `<b>${esc(e.n)}</b><div class="saud nome">${esc(e.sau)}</div>` +
     (linhas.length ? `<table class="ficha">${linhas.map(l => `<tr><td>${l[0]}</td><td>${esc(l[1])}</td></tr>`).join("")}</table>` : "") +
     `<p>${esc(e.quem)}</p>` +
-    `<div class="trava"><div class="cad">NO EBOOK, O CAPÍTULO CONTINUA:</div><ul><li>Onde trabalha</li><li>Como chega na gira</li><li>O que dizem os estudiosos</li><li>O que não confundir</li></ul></div>`;
+    `<div class="trava"><div class="cad">O capítulo continua no ebook:</div><ul><li>Onde trabalha</li><li>Como chega na gira</li><li>O que dizem os estudiosos</li><li>O que não confundir</li></ul></div>`;
 }
-function resultado() {
-  const v = [0, 0, 0, 0, 0];
-  for (const k of resp) v[k]++;
-  const ex = melhor(EXUS, v), pg = melhor(POMBAGIRAS, v);
-  const T = TRACOS[v.indexOf(Math.max(...v))];
+function mostraResultado(ex, pg, T) {
   $("rTit").textContent = ex.n + " e " + pg.n;
   $("rExI").src = "img/" + ex.s + ".jpg"; $("rExI").alt = ex.n + " em pixel art"; $("rExN").textContent = ex.n;
   $("rPgI").src = "img/" + pg.s + ".jpg"; $("rPgI").alt = pg.n + " em pixel art"; $("rPgN").textContent = pg.n;
@@ -282,15 +389,40 @@ function resultado() {
   $("rCheck").innerHTML = T.check.map(c => `<li>${c}</li>`).join("");
   $("rEx").innerHTML = guardiao(ex);
   $("rPg").innerHTML = guardiao(pg);
-  $("oTit").textContent = "Deu " + ex.n + " e " + pg.n + ". Quer conhecer a história completa?";
+  $("oTit").textContent = "Deu " + ex.n + " e " + pg.n + ". Quer conhecer a história completa dos dois?";
   $("oCap").innerHTML = "<b>Os capítulos completos de " + esc(ex.n) + " e de " + esc(pg.n) + "</b>";
-  history.replaceState(null, "", "#" + ex.s + "+" + pg.s);
+  $("fixoT").textContent = "Capítulos completos de " + ex.n.replace(/^(Exu|Pombagira) /, "") + " e " + pg.n.replace(/^(Exu|Pombagira) /, "");
   window._res = ex.n + " e " + pg.n;
   mostra("resultado");
 }
+function resultado() {
+  const v = [0, 0, 0, 0, 0];
+  for (const k of resp) v[k]++;
+  const ex = melhor(EXUS, v), pg = melhor(POMBAGIRAS, v);
+  const t = v.indexOf(Math.max(...v));
+  const chave = ex.s + "+" + pg.s;
+  try { localStorage.setItem("guardioes", chave); localStorage.setItem("guardioes-t", t); } catch (e) {}
+  history.replaceState(null, "", "#" + chave);
+  track("terminou");
+  mostraResultado(ex, pg, TRACOS[t]);
+}
+function verMeu() {
+  const [a, b] = (localStorage.getItem("guardioes") || "").split("+");
+  const ex = acha(a), pg = acha(b);
+  if (ex && pg) mostraResultado(ex, pg, TRACOS[+localStorage.getItem("guardioes-t") || 0]);
+}
+// barra de compra: aparece depois dos retratos e some quando a oferta está na tela
+let ofertaVisivel = false;
+new IntersectionObserver(([e]) => { ofertaVisivel = e.isIntersecting; if (ofertaVisivel) $("fixo").classList.remove("on"); }).observe($("oferta"));
+addEventListener("scroll", () => {
+  if ($("resultado").hidden) return;
+  const passou = $("rPar").getBoundingClientRect().bottom < 0;
+  $("fixo").classList.toggle("on", passou && !ofertaVisivel);
+}, { passive: true });
 async function compartilhar() {
+  track("compartilhou");
   const txt = "Fiz o teste dos guardiões e deu " + window._res + ". Qual dá o seu?";
-  const url = location.href.split("#")[0];
+  const url = location.href.split("#")[0] + "#" + (localStorage.getItem("guardioes") || "");
   try {
     if (navigator.share) await navigator.share({ title: "Teste dos guardiões", text: txt, url });
     else { await navigator.clipboard.writeText(txt + " " + url); $("bShare").textContent = "LINK COPIADO!"; }
