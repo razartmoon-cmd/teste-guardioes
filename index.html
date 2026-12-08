@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste: qual Exu e qual Pombagira combinam com você?</title>
+<meta name="description" content="Teste grátis de afinidade: descubra 1 Exu e 1 Pombagira que combinam com o seu jeito. Pixel art.">
+<meta property="og:title" content="Qual Exu e qual Pombagira combinam com você?">
+<meta property="og:description" content="Teste grátis de afinidade, em 7 perguntas.">
+<meta property="og:image" content="https://razartmoon-cmd.github.io/teste-guardioes/img/capa.jpg">
+<style>
+@font-face { font-family: "PS2"; src: url("fontes/PressStart2P.ttf"); }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0a10; color: #eee3d2; font: 17px/1.55 Georgia, serif; }
+.tela { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; min-height: 100vh; }
+h1, h2, .btn, .k, .tag, .pg-n { font-family: "PS2", monospace; font-weight: normal; }
+h1 { font-size: 19px; line-height: 1.5; color: #ffcf6a; text-shadow: 3px 3px 0 #520c1a; margin: 18px 0 12px; }
+h2 { font-size: 13px; line-height: 1.6; color: #ffcf6a; margin: 0 0 16px; }
+.k { font-size: 10px; color: #e0475a; letter-spacing: .05em; }
+.capa { width: 100%; aspect-ratio: 9/12; object-fit: cover; object-position: center 30%; image-rendering: pixelated; border: 3px solid #3a1420; display: block; }
+.btn { display: block; width: 100%; padding: 16px 12px; margin: 10px 0; font-size: 11px; line-height: 1.6; text-align: left; color: #eee3d2; background: #1a1520; border: 3px solid #3a2a40; cursor: pointer; box-shadow: 4px 4px 0 #000; text-decoration: none; }
+.btn:hover, .btn:focus { border-color: #e0475a; outline: none; }
+.btn.prim { background: #8a1622; border-color: #e0475a; text-align: center; color: #fff4dc; }
+.btn.prim:hover { background: #a81c2a; }
+.btn.sec { text-align: center; background: transparent; }
+.barra { height: 8px; background: #241c28; margin: 4px 0 18px; }
+.barra i { display: block; height: 100%; background: #e0475a; width: 0; transition: width .3s; }
+.pg-n { font-size: 10px; color: #9a8aa0; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
+.card { background: #15111b; border: 3px solid #3a2a40; }
+.card img { width: 100%; display: block; image-rendering: pixelated; aspect-ratio: 9/14; object-fit: cover; object-position: center 35%; }
+.card .tag { font-size: 9px; line-height: 1.6; padding: 8px 8px 10px; color: #ffcf6a; }
+.txt { background: #15111b; border-left: 4px solid #e0475a; padding: 12px 14px; margin: 14px 0; }
+.txt b { color: #ffcf6a; }
+.aviso { font-size: 14px; color: #b8a8b8; border: 2px dashed #3a2a40; padding: 10px 12px; margin: 18px 0; }
+.oferta { background: #1d0f14; border: 3px solid #8a1622; padding: 14px; margin: 22px 0 8px; }
+.oferta p { margin: 6px 0 4px; }
+.preco { font-family: "PS2", monospace; color: #ffcf6a; font-size: 14px; }
+.miud { font-size: 13px; color: #8a7a8a; text-align: center; margin-top: 28px; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="tela">
+
+<section id="inicio">
+  <img class="capa" src="img/capa.jpg" alt="Exu e Pombagira em pixel art numa encruzilhada vermelha">
+  <h1>Qual Exu e qual Pombagira combinam com você?</h1>
+  <p>Sete perguntas sobre o seu jeito de ser. No fim, você conhece <b>1 Exu e 1 Pombagira</b> cujas histórias, na tradição, mais combinam com você.</p>
+  <button class="btn prim" onclick="comecar()">COMEÇAR O TESTE</button>
+  <p class="aviso">É um teste de afinidade, para conhecer os guardiões. Ele não diz quem é o seu guia: isso só a gira e a sua casa podem mostrar.</p>
+</section>
+
+<section id="pergunta" hidden>
+  <div class="pg-n" id="pgN"></div>
+  <div class="barra"><i id="barra"></i></div>
+  <h2 id="pgT"></h2>
+  <div id="ops"></div>
+</section>
+
+<section id="resultado" hidden>
+  <div class="k">SEU RESULTADO</div>
+  <h1>Os guardiões que combinam com você</h1>
+  <div class="par">
+    <div class="card"><img id="rExI" alt=""><div class="tag" id="rExN"></div></div>
+    <div class="card"><img id="rPgI" alt=""><div class="tag" id="rPgN"></div></div>
+  </div>
+  <div class="txt" id="rTraco"></div>
+  <div class="txt" id="rEx"></div>
+  <div class="txt" id="rPg"></div>
+  <p class="aviso">Lembre: isto é afinidade, não revelação. Quem caminha com você é a gira que mostra, com a orientação da sua casa. Cada casa tem seus fundamentos.</p>
+  <div class="oferta">
+    <div class="k">EBOOK ILUSTRADO</div>
+    <p><b>Guardiões da Encruzilhada, Volume 1</b>: os 12 Exus e as 12 Pombagiras deste teste, com retrato em pixel art, ficha (cores, dia, lugar, saudação) e a história contada com fontes. Mais 3 bônus.</p>
+    <p class="preco">R$ 19,90</p>
+    <a class="btn prim" id="comprar" href="LINK_CHECKOUT">QUERO O EBOOK</a>
+  </div>
+  <button class="btn sec" onclick="compartilhar()" id="bShare">COMPARTILHAR RESULTADO</button>
+  <button class="btn sec" onclick="comecar()">REFAZER O TESTE</button>
+</section>
+
+<p class="miud">Pixel art e textos do canal. Sem cadastro, sem e-mail. Laroyê!</p>
+</main>
+
+<script>
+// Traços: 0 caminhos, 1 calunga, 2 noite, 3 fogo, 4 palavra
+const TRACOS = [
+  ["Caminhos", "Você é de movimento: decide, abre portas e não gosta de ficar parado. É o traço das encruzilhadas e das estradas."],
+  ["Calunga", "Você encara o fim dos ciclos sem fugir e sabe recomeçar. É o traço da calunga, o cemitério sagrado da tradição."],
+  ["Noite", "Você observa antes de falar e confia na intuição. É o traço da noite e do mistério."],
+  ["Fogo", "Você é intenso e corajoso, e não foge de uma briga justa. É o traço do fogo e da força."],
+  ["Palavra", "Você conquista pela conversa, pelo charme e pelo bom trato. É o traço da palavra mansa e da sedução."]
+];
+const PERGUNTAS = [
+  ["Um problema apareceu na sua vida. O que você faz primeiro?", [
+    "Procuro logo uma saída, qualquer caminho serve", "Aceito que algo acabou e penso no recomeço",
+    "Fico quieto e observo antes de agir", "Enfrento de frente, na hora", "Converso com alguém e negocio"]],
+  ["Qual lugar mais chama você?", [
+    "Uma estrada longa ou um cruzamento movimentado", "Um lugar antigo e silencioso, cheio de memória",
+    "A rua de madrugada, sob a lua", "Uma fogueira acesa", "Um salão cheio de música e gente"]],
+  ["Como seus amigos descrevem você?", [
+    "Inquieto, sempre indo para algum lugar", "Maduro, alguém que já viu muita coisa",
+    "Reservado e misterioso", "Explosivo e leal", "Simpático e bom de papo"]],
+  ["Que hora do dia é mais a sua cara?", [
+    "Manhã cedo, com o dia todo pela frente", "O fim da tarde, quando as coisas se despedem",
+    "A meia-noite em ponto", "O meio-dia, sol a pino", "O começo da noite, hora de sair"]],
+  ["O que você mais valoriza?", [
+    "Liberdade", "Verdade, mesmo a mais dura", "Segredo e discrição", "Coragem", "Charme e elegância"]],
+  ["Se você fosse um objeto, seria:", [
+    "Uma chave", "Uma vela acesa", "Uma capa escura", "Uma tocha", "Uma rosa vermelha"]],
+  ["O que você mais quer agora?", [
+    "Abrir um caminho novo", "Deixar o passado para trás", "Entender o que está escondido",
+    "Força para lutar", "Ser ouvido e admirado"]]
+];
+const EXUS = [{"s":"tranca-ruas","n":"Exu Tranca-Ruas","t":[3,0,1,1,0],"r":"Tranca-Ruas é guardião de caminhos e porteiro da gira. Cada casa o conhece de um jeito: respeite o que a sua ensina. Laroyê, Exu Tranca-Ruas!"},{"s":"exu-caveira","n":"Exu Caveira","t":[0,3,1,0,0],"r":"Quem entra no cemitério pede licença e age com respeito. Laroyê, Exu Caveira!"},{"s":"exu-sete-encruzilhadas","n":"Exu Sete Encruzilhadas","t":[3,0,0,0,1],"r":"Para uns é guardião de caminhos, para outros um rei. As duas leituras vivem nas casas que o recebem. Laroyê, Exu Sete Encruzilhadas!"},{"s":"exu-marabo","n":"Exu Marabô","t":[2,0,0,0,2],"r":"Marabô tem nome antigo e vários caminhos de leitura. O que cada casa ensina vale como tradição daquela casa. Laroyê, Exu Marabô!"},{"s":"exu-tiriri","n":"Exu Tiriri","t":[2,0,0,2,0],"r":"Tiriri tem raízes antigas e muitos caminhos de leitura. Quem o conhece de verdade é a casa que o recebe. Laroyê, Exu Tiriri!"},{"s":"exu-capa-preta","n":"Exu Capa Preta","t":[0,1,3,0,0],"r":"Exu Capa Preta fala pouco e resolve. Quem o procura vai com respeito e escuta. Laroyê, Exu Capa Preta!"},{"s":"exu-veludo","n":"Exu Veludo","t":[0,0,1,0,3],"r":"Exu Veludo é lembrado como guardião do trato fino e da palavra mansa. O respeito e a orientação da casa vêm sempre primeiro. Laroyê, Exu Veludo!"},{"s":"exu-meia-noite","n":"Exu da Meia-Noite","t":[1,0,3,1,0],"r":"Exu da Meia-Noite guarda a hora em que um dia termina e outro começa. Quem o procura vai com respeito e com a orientação do dirigente. Laroyê, Exu da Meia-Noite!"},{"s":"exu-do-lodo","n":"Exu do Lodo","t":[1,2,0,0,0],"r":"Exu do Lodo é lembrado como quem trabalha onde tudo parece parado. Sempre com respeito e com a orientação da casa. Laroyê, Exu do Lodo!"},{"s":"exu-sete-covas","n":"Exu Sete Covas","t":[0,3,0,1,0],"r":"No cemitério, quem entra pede licença. Exu Sete Covas é lembrado como guardião desse chão sagrado. Laroyê, Exu Sete Covas!"},{"s":"exu-gira-mundo","n":"Exu Gira-Mundo","t":[3,1,0,0,0],"r":"Exu Gira-Mundo é lembrado como guardião que anda por muitos caminhos. Quem o procura vai com respeito e com a orientação da casa. Laroyê, Exu Giramundo!"},{"s":"exu-pinga-fogo","n":"Exu Pinga-Fogo","t":[0,0,1,3,0],"r":"Exu Pinga-Fogo é lembrado como guardião do fogo que limpa devagar. Quem o procura vai com respeito e com a orientação da casa. Laroyê, Exu Pinga Fogo!"}];
+const POMBAGIRAS = [{"s":"maria-padilha","n":"Pombagira Maria Padilha","t":[1,0,0,0,3],"r":"Maria Padilha é nome de rainha e de falange, conhecido em muitas casas. Respeite a visão de cada terreiro. Laroyê, Pombagira Maria Padilha!"},{"s":"pombagira-cigana","n":"Pombagira Cigana","t":[3,0,0,0,1],"r":"A Pombagira Cigana fala de liberdade, estrada e verdade. Cada casa a conhece de um jeito. Laroyê, Pombagira Cigana!"},{"s":"rosa-caveira","n":"Pombagira Rosa Caveira","t":[0,3,0,0,1],"r":"Rosa Caveira é lembrada como a pombagira do cemitério. Cores e práticas mudam de casa em casa. Laroyê, Pombagira Rosa Caveira!"},{"s":"maria-mulambo","n":"Pombagira Maria Mulambo","t":[2,0,0,1,0],"r":"Maria Mulambo é lembrada como a pombagira das margens e da rua. Laroyê, Pombagira Maria Mulambo!"},{"s":"pombagira-sete-saias","n":"Pombagira Sete Saias","t":[1,0,0,1,2],"r":"Sete Saias é nome conhecido em muitas casas. Cores e oferendas mudam de terreiro. Laroyê, Pombagira Sete Saias!"},{"s":"rainha-sete-encruzilhadas","n":"Pombagira Rainha das Sete Encruzilhadas","t":[3,0,0,1,0],"r":"A Rainha das Sete Encruzilhadas tem festa e devoção em casas como a de Fortaleza. Respeite a visão de cada terreiro. Laroyê, Pombagira Rainha das Sete Encruzilhadas!"},{"s":"maria-navalha","n":"Pombagira Maria Navalha","t":[0,0,2,2,0],"r":"Maria Navalha é nome de muitas, e cada casa conta a sua história. Chegue com respeito e escute o que o seu terreiro ensina. Laroyê, Pombagira Maria Navalha!"},{"s":"dama-da-noite","n":"Pombagira Dama da Noite","t":[0,0,3,0,1],"r":"Dama da Noite é um nome entre centenas, e guarda mais mistério que história escrita. O que importa é o respeito com que a casa a recebe. Laroyê, Pombagira Dama da Noite!"},{"s":"pombagira-da-calunga","n":"Pombagira da Calunga","t":[0,3,0,1,0],"r":"Na tradição, o cemitério é espaço sagrado de exus e pombagiras. Chegue com humildade e deixe a sua casa orientar. Laroyê, Pombagira da Calunga!"},{"s":"maria-quiteria","n":"Pombagira Maria Quitéria","t":[0,0,0,3,1],"r":"Maria Quitéria é um nome que carrega força e muitas histórias. Escute a sua casa e respeite o que ela ensina. Laroyê, Pombagira Maria Quitéria!"},{"s":"pombagira-das-almas","n":"Pombagira das Almas","t":[0,2,1,0,0],"r":"Quem procura a Pombagira das Almas costuma estar passando por uma perda. Ela pede respeito e silêncio. Laroyê, Pombagira das Almas!"},{"s":"pombagira-sete-catacumbas","n":"Pombagira Sete Catacumbas","t":[0,2,2,0,0],"r":"Sete Catacumbas é nome de fronteira entre vivos e mortos. Peça orientação à sua casa antes de qualquer oferenda. Laroyê, Sete Catacumbas!"}];
+
+let resp = [], i = 0;
+const $ = id => document.getElementById(id);
+// sem link da loja ainda: o botão vira "em breve"
+if ($("comprar").getAttribute("href").startsWith("LINK_")) {
+  $("comprar").removeAttribute("href"); $("comprar").textContent = "EM BREVE"; $("comprar").style.opacity = .6;
+}
+function mostra(s) { for (const x of ["inicio", "pergunta", "resultado"]) $(x).hidden = x !== s; scrollTo(0, 0); }
+function comecar() { resp = []; i = 0; pergunta(); }
+function pergunta() {
+  mostra("pergunta");
+  const [t, ops] = PERGUNTAS[i];
+  $("pgN").textContent = "PERGUNTA " + (i + 1) + " DE " + PERGUNTAS.length;
+  $("barra").style.width = (i / PERGUNTAS.length * 100) + "%";
+  $("pgT").textContent = t;
+  // embaralha a ordem das opções para não ficar óbvio
+  const ord = ops.map((o, k) => k).sort(() => Math.random() - .5);
+  $("ops").innerHTML = "";
+  for (const k of ord) {
+    const b = document.createElement("button");
+    b.className = "btn"; b.textContent = ops[k];
+    b.onclick = () => { resp.push(k); i++; i < PERGUNTAS.length ? pergunta() : resultado(); };
+    $("ops").appendChild(b);
+  }
+}
+function melhor(lista, v) {
+  const n = a => Math.hypot(...a);
+  let best = null, bs = -1;
+  for (const e of lista) {
+    const s = e.t.reduce((a, x, k) => a + x * v[k], 0) / (n(e.t) * n(v) || 1);
+    if (s > bs + 1e-9 || (Math.abs(s - bs) < 1e-9 && Math.random() < .5)) { bs = s; best = e; }
+  }
+  return best;
+}
+function resultado() {
+  const v = [0, 0, 0, 0, 0];
+  for (const k of resp) v[k]++;
+  const ex = melhor(EXUS, v), pg = melhor(POMBAGIRAS, v);
+  const top = v.indexOf(Math.max(...v));
+  $("rExI").src = "img/" + ex.s + ".jpg"; $("rExI").alt = ex.n + " em pixel art"; $("rExN").textContent = ex.n;
+  $("rPgI").src = "img/" + pg.s + ".jpg"; $("rPgI").alt = pg.n + " em pixel art"; $("rPgN").textContent = pg.n;
+  $("rTraco").innerHTML = "<b>Seu traço mais forte: " + TRACOS[top][0] + ".</b> " + TRACOS[top][1];
+  $("rEx").innerHTML = "<b>" + ex.n + ".</b> " + ex.r;
+  $("rPg").innerHTML = "<b>" + pg.n + ".</b> " + pg.r;
+  history.replaceState(null, "", "#" + ex.s + "+" + pg.s);
+  window._res = ex.n + " e " + pg.n;
+  mostra("resultado");
+}
+async function compartilhar() {
+  const txt = "No teste dos guardiões deu " + window._res + ". Qual dá o seu?";
+  const url = location.href.split("#")[0];
+  try {
+    if (navigator.share) await navigator.share({ title: "Teste dos guardiões", text: txt, url });
+    else { await navigator.clipboard.writeText(txt + " " + url); $("bShare").textContent = "LINK COPIADO!"; }
+  } catch (e) {}
+}
+</script>
+</body>
+</html>
