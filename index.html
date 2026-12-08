@@ -4,38 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teste: qual Exu e qual Pombagira combinam com você?</title>
-<meta name="description" content="Teste grátis de afinidade: descubra 1 Exu e 1 Pombagira que combinam com o seu jeito. Pixel art.">
+<meta name="description" content="Teste grátis de afinidade: descubra 1 Exu e 1 Pombagira que combinam com o seu jeito. 7 perguntas, resultado na hora, em pixel art.">
 <meta property="og:title" content="Qual Exu e qual Pombagira combinam com você?">
-<meta property="og:description" content="Teste grátis de afinidade, em 7 perguntas.">
+<meta property="og:description" content="Teste grátis de afinidade, em 7 perguntas. Resultado na hora.">
 <meta property="og:image" content="https://razartmoon-cmd.github.io/teste-guardioes/img/capa.jpg">
 <style>
 @font-face { font-family: "PS2"; src: url("fontes/PressStart2P.ttf"); }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body { margin: 0; background: #0b0a10; color: #eee3d2; font: 17px/1.55 Georgia, serif; }
-.tela { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; min-height: 100vh; }
-h1, h2, .btn, .k, .tag, .pg-n { font-family: "PS2", monospace; font-weight: normal; }
+.tela { max-width: 520px; margin: 0 auto; padding: 22px 18px 40px; }
+h1, h2, h3, .btn, .k, .tag, .pg-n, .selo b, .preco, .num { font-family: "PS2", monospace; font-weight: normal; }
 h1 { font-size: 19px; line-height: 1.5; color: #ffcf6a; text-shadow: 3px 3px 0 #520c1a; margin: 18px 0 12px; }
-h2 { font-size: 13px; line-height: 1.6; color: #ffcf6a; margin: 0 0 16px; }
+h2 { font-size: 14px; line-height: 1.6; color: #ffcf6a; margin: 38px 0 14px; }
+h3 { font-size: 11px; line-height: 1.6; color: #ff8a7a; margin: 0 0 8px; }
+.pergunta-t { margin-top: 0; }
 .k { font-size: 10px; color: #e0475a; letter-spacing: .05em; }
 .capa { width: 100%; aspect-ratio: 9/12; object-fit: cover; object-position: center 30%; image-rendering: pixelated; border: 3px solid #3a1420; display: block; }
 .btn { display: block; width: 100%; padding: 16px 12px; margin: 10px 0; font-size: 11px; line-height: 1.6; text-align: left; color: #eee3d2; background: #1a1520; border: 3px solid #3a2a40; cursor: pointer; box-shadow: 4px 4px 0 #000; text-decoration: none; }
 .btn:hover, .btn:focus { border-color: #e0475a; outline: none; }
-.btn.prim { background: #8a1622; border-color: #e0475a; text-align: center; color: #fff4dc; }
+.btn.prim { background: #8a1622; border-color: #e0475a; text-align: center; color: #fff4dc; font-size: 12px; }
 .btn.prim:hover { background: #a81c2a; }
 .btn.sec { text-align: center; background: transparent; }
+.selos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 6px 0 4px; text-align: center; font-size: 12px; color: #b8a8b8; }
+.selo b { display: block; font-size: 10px; color: #ffcf6a; margin-bottom: 4px; }
 .barra { height: 8px; background: #241c28; margin: 4px 0 18px; }
 .barra i { display: block; height: 100%; background: #e0475a; width: 0; transition: width .3s; }
 .pg-n { font-size: 10px; color: #9a8aa0; }
+.passos { counter-reset: p; }
+.passo { display: grid; grid-template-columns: 38px 1fr; gap: 10px; margin: 12px 0; }
+.num { width: 34px; height: 34px; background: #8a1622; color: #fff4dc; font-size: 13px; display: grid; place-items: center; box-shadow: 3px 3px 0 #000; }
+.passo p { margin: 0; }
+.galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+.galeria img { width: 100%; aspect-ratio: 9/13; object-fit: cover; object-position: center 30%; image-rendering: pixelated; display: block; border: 2px solid #241c28; }
 .par { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 6px; }
 .card { background: #15111b; border: 3px solid #3a2a40; }
 .card img { width: 100%; display: block; image-rendering: pixelated; aspect-ratio: 9/14; object-fit: cover; object-position: center 35%; }
 .card .tag { font-size: 9px; line-height: 1.6; padding: 8px 8px 10px; color: #ffcf6a; }
-.txt { background: #15111b; border-left: 4px solid #e0475a; padding: 12px 14px; margin: 14px 0; }
-.txt b { color: #ffcf6a; }
+.bloco { background: #15111b; border-left: 4px solid #e0475a; padding: 14px; margin: 14px 0; }
+.bloco b { color: #ffcf6a; }
+.bloco p { margin: 8px 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.chips span { font: 9px/1 "PS2", monospace; padding: 7px 8px; background: #2a1520; color: #ffcf6a; border: 2px solid #5a2030; }
+.check { list-style: none; padding: 0; margin: 8px 0; }
+.check li { padding: 5px 0 5px 26px; position: relative; }
+.check li::before { content: "■"; position: absolute; left: 4px; color: #e0475a; }
+.ficha { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+.ficha td { padding: 5px 4px; border-bottom: 1px solid #2c2234; vertical-align: top; }
+.ficha td:first-child { font: 9px/1.8 "PS2", monospace; color: #ff8a7a; width: 70px; }
+.saud { font: 10px/1.7 "PS2", monospace; color: #e0475a; margin: 4px 0 6px; }
+.trava { position: relative; margin-top: 10px; padding: 12px; border: 2px dashed #5a2030; background: #120d16; }
+.trava ul { margin: 0; padding-left: 20px; color: #8f8098; filter: blur(.4px); }
+.trava .cad { font: 9px/1.6 "PS2", monospace; color: #ffcf6a; margin-bottom: 8px; }
 .aviso { font-size: 14px; color: #b8a8b8; border: 2px dashed #3a2a40; padding: 10px 12px; margin: 18px 0; }
-.oferta { background: #1d0f14; border: 3px solid #8a1622; padding: 14px; margin: 22px 0 8px; }
-.oferta p { margin: 6px 0 4px; }
-.preco { font-family: "PS2", monospace; color: #ffcf6a; font-size: 14px; }
+.oferta { background: #1d0f14; border: 3px solid #8a1622; padding: 16px; margin: 22px 0 8px; box-shadow: 6px 6px 0 #000; }
+.oferta p { margin: 8px 0; }
+.amostra { width: 100%; display: block; border: 3px solid #3a2a40; margin: 10px 0; }
+.preco { color: #ffcf6a; font-size: 22px; text-align: center; margin: 14px 0 2px; text-shadow: 3px 3px 0 #520c1a; }
+.preco-s { text-align: center; font-size: 14px; color: #b8a8b8; margin: 0 0 6px; }
+.garantia { display: grid; grid-template-columns: 44px 1fr; gap: 10px; align-items: center; font-size: 14px; color: #cbbcc8; margin-top: 10px; }
+.garantia .num { width: 40px; height: 40px; font-size: 11px; background: #2a5a2a; }
+details { background: #15111b; border: 2px solid #2c2234; margin: 8px 0; padding: 0 12px; }
+summary { cursor: pointer; padding: 12px 0; font-weight: bold; color: #ffcf6a; }
+details p { margin: 0 0 12px; }
 .miud { font-size: 13px; color: #8a7a8a; text-align: center; margin-top: 28px; }
 [hidden] { display: none !important; }
 </style>
@@ -46,35 +77,95 @@ h2 { font-size: 13px; line-height: 1.6; color: #ffcf6a; margin: 0 0 16px; }
 <section id="inicio">
   <img class="capa" src="img/capa.jpg" alt="Exu e Pombagira em pixel art numa encruzilhada vermelha">
   <h1>Qual Exu e qual Pombagira combinam com você?</h1>
-  <p>Sete perguntas sobre o seu jeito de ser. No fim, você conhece <b>1 Exu e 1 Pombagira</b> cujas histórias, na tradição, mais combinam com você.</p>
-  <button class="btn prim" onclick="comecar()">COMEÇAR O TESTE</button>
-  <p class="aviso">É um teste de afinidade, para conhecer os guardiões. Ele não diz quem é o seu guia: isso só a gira e a sua casa podem mostrar.</p>
+  <p>Responda 7 perguntas sobre o seu jeito de ser. No fim, você conhece <b>1 Exu e 1 Pombagira</b> cujas histórias mais combinam com a sua energia, com o seu ponto forte e o seu desafio.</p>
+  <button class="btn prim" onclick="comecar()">FAZER O TESTE GRÁTIS</button>
+  <div class="selos">
+    <div class="selo"><b>7</b>perguntas</div>
+    <div class="selo"><b>2</b>minutos</div>
+    <div class="selo"><b>24</b>guardiões</div>
+    <div class="selo"><b>0</b>cadastro</div>
+  </div>
+
+  <h2>Como funciona</h2>
+  <div class="passos">
+    <div class="passo"><div class="num">1</div><p><b>Responda com sinceridade.</b> São perguntas sobre o seu jeito, não existe resposta certa.</p></div>
+    <div class="passo"><div class="num">2</div><p><b>Veja o seu resultado na hora:</b> o seu traço mais forte, um Exu e uma Pombagira, com retrato em pixel art.</p></div>
+    <div class="passo"><div class="num">3</div><p><b>Se quiser ir além,</b> o ebook conta a história completa dos dois, e dos outros 22, com fontes.</p></div>
+  </div>
+
+  <h2>Os 24 guardiões do teste</h2>
+  <div class="galeria" id="galeria"></div>
+
+  <h2>Quem são Exus e Pombagiras?</h2>
+  <div class="bloco"><b>Exus</b><p>Na Umbanda e na Quimbanda, são guardiões dos caminhos, das porteiras e da calunga. Por muito tempo foram confundidos com o diabo, uma leitura antiga que os estudos de hoje criticam.</p></div>
+  <div class="bloco"><b>Pombagiras</b><p>São a força feminina da esquerda: donas da encruzilhada e da gargalhada, conselheiras nos assuntos do coração. A fama de "mulher perdida" vem de uma moral antiga, não da entidade.</p></div>
+  <button class="btn prim" onclick="comecar()">DESCOBRIR OS MEUS</button>
+
+  <h2>Perguntas frequentes</h2>
+  <details><summary>O teste é grátis mesmo?</summary><p>Sim. Não pede cadastro, e-mail nem cartão. É só responder.</p></details>
+  <details><summary>O teste diz qual é o meu guia?</summary><p>Não. Ele mostra com quais histórias da tradição o seu jeito de ser mais combina. Quem caminha com você é a gira que mostra, com a orientação da sua casa.</p></details>
+  <details><summary>Como o resultado é calculado?</summary><p>Cada resposta soma pontos em cinco traços: caminhos, calunga, noite, fogo e palavra. O Exu e a Pombagira do resultado são os que a tradição mais liga aos seus traços.</p></details>
+  <details><summary>Posso refazer?</summary><p>Pode, quantas vezes quiser.</p></details>
 </section>
 
 <section id="pergunta" hidden>
   <div class="pg-n" id="pgN"></div>
   <div class="barra"><i id="barra"></i></div>
-  <h2 id="pgT"></h2>
+  <h2 class="pergunta-t" id="pgT"></h2>
   <div id="ops"></div>
 </section>
 
 <section id="resultado" hidden>
   <div class="k">SEU RESULTADO</div>
-  <h1>Os guardiões que combinam com você</h1>
+  <h1 id="rTit"></h1>
   <div class="par">
     <div class="card"><img id="rExI" alt=""><div class="tag" id="rExN"></div></div>
     <div class="card"><img id="rPgI" alt=""><div class="tag" id="rPgN"></div></div>
   </div>
-  <div class="txt" id="rTraco"></div>
-  <div class="txt" id="rEx"></div>
-  <div class="txt" id="rPg"></div>
-  <p class="aviso">Lembre: isto é afinidade, não revelação. Quem caminha com você é a gira que mostra, com a orientação da sua casa. Cada casa tem seus fundamentos.</p>
-  <div class="oferta">
-    <div class="k">EBOOK ILUSTRADO</div>
-    <p><b>Guardiões da Encruzilhada, Volume 1</b>: os 12 Exus e as 12 Pombagiras deste teste, com retrato em pixel art, ficha (cores, dia, lugar, saudação) e a história contada com fontes. Mais 3 bônus.</p>
-    <p class="preco">R$ 19,90</p>
-    <a class="btn prim" id="comprar" href="LINK_CHECKOUT">QUERO O EBOOK</a>
+
+  <div class="bloco">
+    <div class="k">SEU TRAÇO MAIS FORTE</div>
+    <h3 id="rArq" style="margin-top:8px"></h3>
+    <div class="chips" id="rChips"></div>
+    <p id="rDesc"></p>
+    <p id="rForca"></p>
+    <p id="rDesafio"></p>
   </div>
+
+  <div class="bloco">
+    <b>Você se reconhece?</b>
+    <ul class="check" id="rCheck"></ul>
+  </div>
+
+  <h2>Quem combina com você</h2>
+  <div class="bloco" id="rEx"></div>
+  <div class="bloco" id="rPg"></div>
+
+  <div class="oferta" id="oferta">
+    <div class="k">E AGORA?</div>
+    <h2 style="margin-top:10px" id="oTit"></h2>
+    <p>Na internet, o que se fala sobre Exus e Pombagiras está espalhado, cheio de contradição e, muitas vezes, de medo e preconceito. É difícil saber em que acreditar.</p>
+    <p>O ebook <b>Guardiões da Encruzilhada</b> junta tudo num lugar só, em linguagem simples e <b>com as fontes de cada informação</b>: estudos de antropólogos e historiadores e o que contam os terreiros. Nada inventado, e com respeito a cada casa.</p>
+    <img class="amostra" src="img/amostra.jpg" alt="Duas páginas do ebook: o retrato e a ficha de Exu Tranca-Ruas">
+    <b>O que você recebe:</b>
+    <ul class="check">
+      <li id="oCap"></li>
+      <li>Os 12 Exus e as 12 Pombagiras mais conhecidos, cada um com retrato de corpo inteiro em pixel art</li>
+      <li>Ficha de cada um: saudação, cores, dia, lugar e símbolos</li>
+      <li>Quem é, onde trabalha, como chega na gira e o que dizem os estudiosos</li>
+      <li>"Não confundir": os mitos mais comuns, desfeitos</li>
+      <li>Bônus: Zé Pilintra, Exu Mirim e Pombagira Menina</li>
+      <li>Glossário e a lista completa de fontes, com links</li>
+    </ul>
+    <p class="preco-s">PDF ilustrado de 105 páginas. Você lê no celular hoje mesmo.</p>
+    <div class="preco">R$ 19,90</div>
+    <p class="preco-s">pagamento único</p>
+    <a class="btn prim comprar" href="LINK_CHECKOUT">QUERO CONHECER OS MEUS GUARDIÕES</a>
+    <div class="garantia"><div class="num">7</div><div>dias de garantia: se não gostar, você pede o dinheiro de volta pela plataforma de pagamento.</div></div>
+    <p class="preco-s" style="margin-top:12px">Primeira vez num terreiro? No pagamento, você pode incluir o guia <b>Sua Primeira Gira</b> por mais R$ 9,90.</p>
+  </div>
+
+  <p class="aviso">Este teste mostra afinidade de personalidade com as histórias da tradição. Ele não diz quais entidades acompanham você e não substitui o terreiro. Cada casa tem seus fundamentos.</p>
   <button class="btn sec" onclick="compartilhar()" id="bShare">COMPARTILHAR RESULTADO</button>
   <button class="btn sec" onclick="comecar()">REFAZER O TESTE</button>
 </section>
@@ -85,11 +176,31 @@ h2 { font-size: 13px; line-height: 1.6; color: #ffcf6a; margin: 0 0 16px; }
 <script>
 // Traços: 0 caminhos, 1 calunga, 2 noite, 3 fogo, 4 palavra
 const TRACOS = [
-  ["Caminhos", "Você é de movimento: decide, abre portas e não gosta de ficar parado. É o traço das encruzilhadas e das estradas."],
-  ["Calunga", "Você encara o fim dos ciclos sem fugir e sabe recomeçar. É o traço da calunga, o cemitério sagrado da tradição."],
-  ["Noite", "Você observa antes de falar e confia na intuição. É o traço da noite e do mistério."],
-  ["Fogo", "Você é intenso e corajoso, e não foge de uma briga justa. É o traço do fogo e da força."],
-  ["Palavra", "Você conquista pela conversa, pelo charme e pelo bom trato. É o traço da palavra mansa e da sedução."]
+  { nome: "Caminhos", arq: "Abre-Caminhos", chips: ["Movimento", "Decisão", "Portas abertas"],
+    desc: "Você é de movimento. Decide, abre portas e não gosta de ficar esperando a vida acontecer. É o traço das encruzilhadas e das estradas.",
+    forca: "Sua força: não ter medo de escolher um caminho quando todo mundo trava.",
+    desafio: "Seu desafio: a pressa às vezes faz você largar as coisas antes de elas darem fruto.",
+    check: ["A rotina cansa você rápido", "Já mudou de rumo de uma hora para outra", "Quando o grupo trava, é você quem decide", "Detesta ficar parado esperando"] },
+  { nome: "Calunga", arq: "Alma Antiga", chips: ["Transformação", "Recomeço", "Verdade"],
+    desc: "Você encara o fim dos ciclos sem fugir e sabe recomeçar de pé. É o traço da calunga, o cemitério sagrado da tradição.",
+    forca: "Sua força: transformar perda em aprendizado.",
+    desafio: "Seu desafio: você carrega mais peso do que mostra.",
+    check: ["Já passou por perdas que mudaram você", "Prefere uma verdade dura a uma mentira bonita", "As pessoas procuram você nas horas difíceis", "Gosta de lugares antigos e silenciosos"] },
+  { nome: "Noite", arq: "Olhar da Noite", chips: ["Mistério", "Intuição", "Discrição"],
+    desc: "Você observa antes de falar e confia no que sente. É o traço da noite e do mistério.",
+    forca: "Sua força: enxergar o que os outros não percebem.",
+    desafio: "Seu desafio: você se fecha tanto que nem sempre deixa ser conhecido.",
+    check: ["Seus pressentimentos costumam acertar", "Fala pouco e observa muito", "Sente-se em casa de madrugada", "Guarda segredos como ninguém"] },
+  { nome: "Fogo", arq: "Coração de Fogo", chips: ["Coragem", "Intensidade", "Lealdade"],
+    desc: "Você é intenso e não foge de uma briga justa. É o traço do fogo e da força.",
+    forca: "Sua força: não recuar quando a coisa aperta.",
+    desafio: "Seu desafio: o pavio curto às vezes queima quem está perto.",
+    check: ["Não leva desaforo para casa", "Defende quem ama com unhas e dentes", "Sente tudo em dobro", "Prefere resolver na hora"] },
+  { nome: "Palavra", arq: "Palavra de Ouro", chips: ["Charme", "Conversa", "Elegância"],
+    desc: "Você conquista pela conversa, pelo charme e pelo bom trato. É o traço da palavra mansa e da sedução.",
+    forca: "Sua força: com a palavra certa, você convence, acalma e conquista.",
+    desafio: "Seu desafio: às vezes agrada todo mundo e esquece de si.",
+    check: ["Faz amizade em qualquer lugar", "Sabe o que dizer na hora certa", "Gosta de se vestir bem", "Já desfez uma briga só conversando"] }
 ];
 const PERGUNTAS = [
   ["Um problema apareceu na sua vida. O que você faz primeiro?", [
@@ -112,14 +223,17 @@ const PERGUNTAS = [
     "Abrir um caminho novo", "Deixar o passado para trás", "Entender o que está escondido",
     "Força para lutar", "Ser ouvido e admirado"]]
 ];
-const EXUS = [{"s":"tranca-ruas","n":"Exu Tranca-Ruas","t":[3,0,1,1,0],"r":"Tranca-Ruas é guardião de caminhos e porteiro da gira. Cada casa o conhece de um jeito: respeite o que a sua ensina. Laroyê, Exu Tranca-Ruas!"},{"s":"exu-caveira","n":"Exu Caveira","t":[0,3,1,0,0],"r":"Quem entra no cemitério pede licença e age com respeito. Laroyê, Exu Caveira!"},{"s":"exu-sete-encruzilhadas","n":"Exu Sete Encruzilhadas","t":[3,0,0,0,1],"r":"Para uns é guardião de caminhos, para outros um rei. As duas leituras vivem nas casas que o recebem. Laroyê, Exu Sete Encruzilhadas!"},{"s":"exu-marabo","n":"Exu Marabô","t":[2,0,0,0,2],"r":"Marabô tem nome antigo e vários caminhos de leitura. O que cada casa ensina vale como tradição daquela casa. Laroyê, Exu Marabô!"},{"s":"exu-tiriri","n":"Exu Tiriri","t":[2,0,0,2,0],"r":"Tiriri tem raízes antigas e muitos caminhos de leitura. Quem o conhece de verdade é a casa que o recebe. Laroyê, Exu Tiriri!"},{"s":"exu-capa-preta","n":"Exu Capa Preta","t":[0,1,3,0,0],"r":"Exu Capa Preta fala pouco e resolve. Quem o procura vai com respeito e escuta. Laroyê, Exu Capa Preta!"},{"s":"exu-veludo","n":"Exu Veludo","t":[0,0,1,0,3],"r":"Exu Veludo é lembrado como guardião do trato fino e da palavra mansa. O respeito e a orientação da casa vêm sempre primeiro. Laroyê, Exu Veludo!"},{"s":"exu-meia-noite","n":"Exu da Meia-Noite","t":[1,0,3,1,0],"r":"Exu da Meia-Noite guarda a hora em que um dia termina e outro começa. Quem o procura vai com respeito e com a orientação do dirigente. Laroyê, Exu da Meia-Noite!"},{"s":"exu-do-lodo","n":"Exu do Lodo","t":[1,2,0,0,0],"r":"Exu do Lodo é lembrado como quem trabalha onde tudo parece parado. Sempre com respeito e com a orientação da casa. Laroyê, Exu do Lodo!"},{"s":"exu-sete-covas","n":"Exu Sete Covas","t":[0,3,0,1,0],"r":"No cemitério, quem entra pede licença. Exu Sete Covas é lembrado como guardião desse chão sagrado. Laroyê, Exu Sete Covas!"},{"s":"exu-gira-mundo","n":"Exu Gira-Mundo","t":[3,1,0,0,0],"r":"Exu Gira-Mundo é lembrado como guardião que anda por muitos caminhos. Quem o procura vai com respeito e com a orientação da casa. Laroyê, Exu Giramundo!"},{"s":"exu-pinga-fogo","n":"Exu Pinga-Fogo","t":[0,0,1,3,0],"r":"Exu Pinga-Fogo é lembrado como guardião do fogo que limpa devagar. Quem o procura vai com respeito e com a orientação da casa. Laroyê, Exu Pinga Fogo!"}];
-const POMBAGIRAS = [{"s":"maria-padilha","n":"Pombagira Maria Padilha","t":[1,0,0,0,3],"r":"Maria Padilha é nome de rainha e de falange, conhecido em muitas casas. Respeite a visão de cada terreiro. Laroyê, Pombagira Maria Padilha!"},{"s":"pombagira-cigana","n":"Pombagira Cigana","t":[3,0,0,0,1],"r":"A Pombagira Cigana fala de liberdade, estrada e verdade. Cada casa a conhece de um jeito. Laroyê, Pombagira Cigana!"},{"s":"rosa-caveira","n":"Pombagira Rosa Caveira","t":[0,3,0,0,1],"r":"Rosa Caveira é lembrada como a pombagira do cemitério. Cores e práticas mudam de casa em casa. Laroyê, Pombagira Rosa Caveira!"},{"s":"maria-mulambo","n":"Pombagira Maria Mulambo","t":[2,0,0,1,0],"r":"Maria Mulambo é lembrada como a pombagira das margens e da rua. Laroyê, Pombagira Maria Mulambo!"},{"s":"pombagira-sete-saias","n":"Pombagira Sete Saias","t":[1,0,0,1,2],"r":"Sete Saias é nome conhecido em muitas casas. Cores e oferendas mudam de terreiro. Laroyê, Pombagira Sete Saias!"},{"s":"rainha-sete-encruzilhadas","n":"Pombagira Rainha das Sete Encruzilhadas","t":[3,0,0,1,0],"r":"A Rainha das Sete Encruzilhadas tem festa e devoção em casas como a de Fortaleza. Respeite a visão de cada terreiro. Laroyê, Pombagira Rainha das Sete Encruzilhadas!"},{"s":"maria-navalha","n":"Pombagira Maria Navalha","t":[0,0,2,2,0],"r":"Maria Navalha é nome de muitas, e cada casa conta a sua história. Chegue com respeito e escute o que o seu terreiro ensina. Laroyê, Pombagira Maria Navalha!"},{"s":"dama-da-noite","n":"Pombagira Dama da Noite","t":[0,0,3,0,1],"r":"Dama da Noite é um nome entre centenas, e guarda mais mistério que história escrita. O que importa é o respeito com que a casa a recebe. Laroyê, Pombagira Dama da Noite!"},{"s":"pombagira-da-calunga","n":"Pombagira da Calunga","t":[0,3,0,1,0],"r":"Na tradição, o cemitério é espaço sagrado de exus e pombagiras. Chegue com humildade e deixe a sua casa orientar. Laroyê, Pombagira da Calunga!"},{"s":"maria-quiteria","n":"Pombagira Maria Quitéria","t":[0,0,0,3,1],"r":"Maria Quitéria é um nome que carrega força e muitas histórias. Escute a sua casa e respeite o que ela ensina. Laroyê, Pombagira Maria Quitéria!"},{"s":"pombagira-das-almas","n":"Pombagira das Almas","t":[0,2,1,0,0],"r":"Quem procura a Pombagira das Almas costuma estar passando por uma perda. Ela pede respeito e silêncio. Laroyê, Pombagira das Almas!"},{"s":"pombagira-sete-catacumbas","n":"Pombagira Sete Catacumbas","t":[0,2,2,0,0],"r":"Sete Catacumbas é nome de fronteira entre vivos e mortos. Peça orientação à sua casa antes de qualquer oferenda. Laroyê, Sete Catacumbas!"}];
+const EXUS = [{"s":"tranca-ruas","n":"Exu Tranca-Ruas","t":[3,0,1,1,0],"sau":"Laroyê, Exu Tranca-Ruas!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas e ruas","quem":"Quando a gira abre, alguém precisa guardar a porta. Na tradição, esse alguém é muitas vezes Exu Tranca-Ruas, um dos exus mais lembrados da Umbanda e da Quimbanda. O historiador Luiz Antonio Simas o chama de \"exu de umbandas e quimbandas\", dono de caminhos, ruas e encruzilhadas, e lembra que ele não é o orixá Exu."},{"s":"exu-caveira","n":"Exu Caveira","t":[0,3,1,0,0],"sau":"Laroyê, Exu Caveira!","cores":"","dia":"","lugar":"cemitério","quem":"Onde os mortos descansam, alguém vigia. Exu Caveira é o exu do cemitério. Como quase todo exu de nome conhecido, ele é uma falange: muitos espíritos trabalham sob o mesmo nome. Não é um homem só."},{"s":"exu-sete-encruzilhadas","n":"Exu Sete Encruzilhadas","t":[3,0,0,0,1],"sau":"Laroyê, Exu Sete Encruzilhadas!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas","quem":"Sete encruzilhadas, sete portas abertas ao mesmo tempo. Esse é o domínio de Exu Sete Encruzilhadas, também chamado Exu Rei das Sete Encruzilhadas ou, com carinho, \"Seu Sete\". O número sete é muito usado nos nomes de exus, e muitos nomes lembram lugares de passagem."},{"s":"exu-marabo","n":"Exu Marabô","t":[2,0,0,0,2],"sau":"Laroyê, Exu Marabô!","cores":"preto e vermelho","dia":"segunda-feira (algumas casas, sexta ou terça)","lugar":"encruzilhadas e porteiras","quem":"Antes de ser Exu Marabô da gira, houve um Barabô na Bahia. O nome já aparece entre os nomes de Exu nos candomblés baianos e em cultos de origem fom e banto, muito antes das listas da Umbanda. O que ele quer dizer, a história não guardou."},{"s":"exu-tiriri","n":"Exu Tiriri","t":[2,0,0,2,0],"sau":"Laroyê, Exu Tiriri!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas","quem":"Um nome que atravessou o oceano. Tiriri aparece entre os nomes de Exu em cultos de origem fom e banto no Brasil, e na Bahia ele já vinha anotado como \"Tibiriri, Tiriri\". Em terreiros jeje, é uma das \"qualidades\" de Exu, assentado na entrada da casa. O nome segue vivo na Quimbanda."},{"s":"exu-capa-preta","n":"Exu Capa Preta","t":[0,1,3,0,0],"sau":"Laroyê, Exu Capa Preta!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas","quem":"Ele quase não fala, e quando fala, já traz a solução. Exu Capa Preta é uma falange: muitos espíritos trabalham com esse nome. Na tradição, o nome vem da capa escura que ele veste. A origem dele se perdeu no tempo."},{"s":"exu-veludo","n":"Exu Veludo","t":[0,0,1,0,3],"sau":"Laroyê, Exu Veludo!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas e beira de rio","quem":"Voz mansa, trato fino e uma capa de mistério: assim a tradição desenha Exu Veludo. Ele é uma falange de exu, ou seja, muitos espíritos trabalham com o mesmo nome. Em alguns terreiros, dois Veludos podem incorporar no mesmo dia."},{"s":"exu-meia-noite","n":"Exu da Meia-Noite","t":[1,0,3,1,0],"sau":"Laroyê, Exu da Meia-Noite!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"encruzilhadas","quem":"Existe uma hora em que o dia acaba e outro ainda não começou. É dela que vem o nome de Exu da Meia-Noite. Ele é uma falange: muitos espíritos trabalham sob esse nome. Na tradição, é o senhor da virada, a \"encruzilhada do tempo\"."},{"s":"exu-do-lodo","n":"Exu do Lodo","t":[1,2,0,0,0],"sau":"Laroyê, Exu do Lodo!","cores":"preto e vermelho","dia":"segunda-feira","lugar":"","quem":"Onde a água para e a lama se acumula, algo fica preso. Ali trabalha Exu do Lodo. Ele é uma falange: muitos espíritos trabalham com esse nome. O nome descreve o lugar do seu trabalho, o lodo e a água parada."},{"s":"exu-sete-covas","n":"Exu Sete Covas","t":[0,3,0,1,0],"sau":"Laroyê, Exu Sete Covas!","cores":"","dia":"","lugar":"cemitério","quem":"Sete covas, sete sepulturas, e um guardião para cuidar delas. Exu Sete Covas é exu do cemitério e, como os outros, é uma falange: muitos espíritos trabalham com o mesmo nome. O nome lembra as sepulturas, e a origem exata se perdeu no tempo."},{"s":"exu-gira-mundo","n":"Exu Gira-Mundo","t":[3,1,0,0,0],"sau":"Laroyê, Exu Giramundo!","cores":"preto e vermelho, ou preto e amarelo","dia":"","lugar":"encruzilhadas e cemitérios","quem":"Quem anda por muitos caminhos conhece todos eles. Exu Gira-Mundo é falange: muitos espíritos trabalham com esse nome. Na tradição, o nome quer dizer \"gira o mundo\": ele atuaria em qualquer lugar e se moveria no tempo."},{"s":"exu-pinga-fogo","n":"Exu Pinga-Fogo","t":[0,0,1,3,0],"sau":"Laroyê, Exu Pinga Fogo!","cores":"preto, vermelho e dourado","dia":"","lugar":"","quem":"O fogo que pinga queima devagar, e ninguém esquece. Exu Pinga-Fogo é uma falange: muitos espíritos trabalham com esse nome. Sobre o nome há duas versões. Em algumas casas, conta-se a lenda do \"Príncipe Negro\", que em vida teria cobrado impostos pingando querosene de tochas nas costas de quem devia. Não matava ninguém, para que os outros o temessem. Em outras, diz-se que o nome é \"fogo que pinga e consome lentamente\", símbolo de purificação."}];
+const POMBAGIRAS = [{"s":"maria-padilha","n":"Pombagira Maria Padilha","t":[1,0,0,0,3],"sau":"Laroyê, Pombagira Maria Padilha!","cores":"vermelho e preto, às vezes rosa","dia":"","lugar":"","quem":"Uma rainha de verdade, ou a sombra dela, caminha nas giras do Brasil. Maria Padilha é talvez a pombagira mais conhecida, vista como o espírito de uma mulher bela e sedutora. Há quem a chame de \"a mais antiga das pombagiras\", aquela que lidera as outras."},{"s":"pombagira-cigana","n":"Pombagira Cigana","t":[3,0,0,0,1],"sau":"Laroyê, Pombagira Cigana!","cores":"vermelho (e preto)","dia":"","lugar":"encruzilhada em \"T\"","quem":"Ela gira a saia, lê a sorte e não tem medo de dizer a verdade. A Pombagira Cigana é uma das muitas qualidades de Pombagira, a forma feminina de Exu. O nome Pombagira vem, provavelmente, de Bombogirá, um dos nomes de Exu nos candomblés congo e angola. Há também a ideia de que vem de pambu-a-njila, \"encruzilhada\"."},{"s":"rosa-caveira","n":"Pombagira Rosa Caveira","t":[0,3,0,0,1],"sau":"Laroyê, Pombagira Rosa Caveira!","cores":"vermelho e preto","dia":"","lugar":"cemitério","quem":"Entre as flores e as cruzes, onde o silêncio é maior, mora Rosa Caveira. Na tradição, ela é a pombagira do cemitério, ligada ao elemento terra. Como toda qualidade, é falange: muitos espíritos usam o mesmo nome."},{"s":"maria-mulambo","n":"Pombagira Maria Mulambo","t":[2,0,0,1,0],"sau":"Laroyê, Pombagira Maria Mulambo!","cores":"vermelho, preto e roxo","dia":"","lugar":"ruas e lugares de descarte","quem":"Ela veste farrapos e anda pelas margens, onde ninguém olha. Maria Mulambo (também escrita Molambo) é uma qualidade de pombagira, lembrada ao lado de Pombagira Rainha, Maria Padilha e Sete Saias. É falange: muitos espíritos usam esse nome."},{"s":"pombagira-sete-saias","n":"Pombagira Sete Saias","t":[1,0,0,1,2],"sau":"Laroyê, Pombagira Sete Saias!","cores":"vermelho, rosa e branco","dia":"","lugar":"","quem":"Sete saias, sete voltas, sete segredos. Sete Saias é uma qualidade de Pombagira, não uma entidade separada, e faz parte da família de nomes que usam o número sete, como Sete Velas e Sete Caveiras. É falange: muitos espíritos usam esse nome."},{"s":"rainha-sete-encruzilhadas","n":"Pombagira Rainha das Sete Encruzilhadas","t":[3,0,0,1,0],"sau":"Laroyê, Pombagira Rainha das Sete Encruzilhadas!","cores":"","dia":"","lugar":"","quem":"Em Fortaleza, uma rainha tem festa, procissão e sete giras só para ela. A Rainha das Sete Encruzilhadas é uma qualidade de Pombagira, e \"Rainha\" é o seu título. Como toda qualidade, é falange: muitos espíritos usam o mesmo nome."},{"s":"maria-navalha","n":"Pombagira Maria Navalha","t":[0,0,2,2,0],"sau":"Laroyê, Pombagira Maria Navalha!","cores":"traje colorido; velas branca, verde, preta e marrom","dia":"","lugar":"","quem":"Ela anda pelas ruas do Rio de Janeiro com chapéu, lenço e conversa afiada. Maria Navalha é uma pombagira malandra, uma \"pombagira malandra carioca\", como a chamou o filósofo Rafael Haddock-Lobo, que a acompanhou em campo. O nome remete à navalha, que na tradição simboliza corte e separação."},{"s":"dama-da-noite","n":"Pombagira Dama da Noite","t":[0,0,3,0,1],"sau":"Laroyê, Pombagira Dama da Noite!","cores":"","dia":"","lugar":"","quem":"O nome já é um convite ao mistério. Dama da Noite é uma \"qualidade\" de pombagira, ou seja, um nome entre as centenas conhecidas. Pombagira é entendida como espírito de mulher que já viveu, e muitos espíritos usam o mesmo nome. É o que se chama de falange."},{"s":"pombagira-da-calunga","n":"Pombagira da Calunga","t":[0,3,0,1,0],"sau":"Laroyê, Pombagira da Calunga!","cores":"","dia":"","lugar":"cemitério","quem":"Para falar dela, antes é preciso entender uma palavra: calunga. Vem de línguas bantas e se liga à ideia de morte. Na Umbanda, a calunga pequena é o cemitério, onde se enterram os mortos, e a calunga grande é o mar."},{"s":"maria-quiteria","n":"Pombagira Maria Quitéria","t":[0,0,0,3,1],"sau":"Laroyê, Pombagira Maria Quitéria!","cores":"","dia":"","lugar":"","quem":"O nome é de heroína, e a pombagira também. Maria Quitéria é uma pombagira guerreira, que divide o nome com Maria Quitéria de Jesus, a baiana ligada à Independência da Bahia, comemorada em 2 de julho."},{"s":"pombagira-das-almas","n":"Pombagira das Almas","t":[0,2,1,0,0],"sau":"Laroyê, Pombagira das Almas!","cores":"vermelho, preto e branco","dia":"","lugar":"cemitério (calunga)","quem":"Entre as pombagiras, ela é a que guarda os mortos. Pombagira das Almas é uma pombagira ligada às almas e ao cemitério. O sociólogo Reginaldo Prandi a lista entre as muitas pombagiras, ao lado de Rainha, Maria Padilha, Cigana e Menina."},{"s":"pombagira-sete-catacumbas","n":"Pombagira Sete Catacumbas","t":[0,2,2,0,0],"sau":"Laroyê, Sete Catacumbas!","cores":"vermelho e preto","dia":"segunda-feira","lugar":"cemitério","quem":"Sete covas, sete mistérios. Pombagira Sete Catacumbas tem o cemitério no nome. O pesquisador Lourival Andrade Junior a lista entre as pombagiras de domínio cemiterial, ao lado de da Calunga, do Cruzeiro e Velha do Cemitério."}];
 
 let resp = [], i = 0;
 const $ = id => document.getElementById(id);
-// sem link da loja ainda: o botão vira "em breve"
-if ($("comprar").getAttribute("href").startsWith("LINK_")) {
-  $("comprar").removeAttribute("href"); $("comprar").textContent = "EM BREVE"; $("comprar").style.opacity = .6;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// galeria da página inicial
+$("galeria").innerHTML = [...EXUS, ...POMBAGIRAS].map(e => `<img src="img/${e.s}.jpg" alt="${esc(e.n)}" title="${esc(e.n)}" loading="lazy">`).join("");
+// sem link da loja ainda: os botões viram "em breve"
+for (const a of document.querySelectorAll(".comprar")) if (a.getAttribute("href").startsWith("LINK_")) {
+  a.removeAttribute("href"); a.textContent = "EM BREVE"; a.style.opacity = .6;
 }
 function mostra(s) { for (const x of ["inicio", "pergunta", "resultado"]) $(x).hidden = x !== s; scrollTo(0, 0); }
 function comecar() { resp = []; i = 0; pergunta(); }
@@ -129,7 +243,6 @@ function pergunta() {
   $("pgN").textContent = "PERGUNTA " + (i + 1) + " DE " + PERGUNTAS.length;
   $("barra").style.width = (i / PERGUNTAS.length * 100) + "%";
   $("pgT").textContent = t;
-  // embaralha a ordem das opções para não ficar óbvio
   const ord = ops.map((o, k) => k).sort(() => Math.random() - .5);
   $("ops").innerHTML = "";
   for (const k of ord) {
@@ -148,22 +261,35 @@ function melhor(lista, v) {
   }
   return best;
 }
+function guardiao(e) {
+  const linhas = [["Cores", e.cores], ["Dia", e.dia], ["Lugar", e.lugar]].filter(x => x[1]);
+  return `<b>${esc(e.n)}</b><div class="saud">${esc(e.sau)}</div>` +
+    (linhas.length ? `<table class="ficha">${linhas.map(l => `<tr><td>${l[0]}</td><td>${esc(l[1])}</td></tr>`).join("")}</table>` : "") +
+    `<p>${esc(e.quem)}</p>` +
+    `<div class="trava"><div class="cad">NO EBOOK, O CAPÍTULO CONTINUA:</div><ul><li>Onde trabalha</li><li>Como chega na gira</li><li>O que dizem os estudiosos</li><li>O que não confundir</li></ul></div>`;
+}
 function resultado() {
   const v = [0, 0, 0, 0, 0];
   for (const k of resp) v[k]++;
   const ex = melhor(EXUS, v), pg = melhor(POMBAGIRAS, v);
-  const top = v.indexOf(Math.max(...v));
+  const T = TRACOS[v.indexOf(Math.max(...v))];
+  $("rTit").textContent = ex.n + " e " + pg.n;
   $("rExI").src = "img/" + ex.s + ".jpg"; $("rExI").alt = ex.n + " em pixel art"; $("rExN").textContent = ex.n;
   $("rPgI").src = "img/" + pg.s + ".jpg"; $("rPgI").alt = pg.n + " em pixel art"; $("rPgN").textContent = pg.n;
-  $("rTraco").innerHTML = "<b>Seu traço mais forte: " + TRACOS[top][0] + ".</b> " + TRACOS[top][1];
-  $("rEx").innerHTML = "<b>" + ex.n + ".</b> " + ex.r;
-  $("rPg").innerHTML = "<b>" + pg.n + ".</b> " + pg.r;
+  $("rArq").textContent = T.arq;
+  $("rChips").innerHTML = T.chips.map(c => `<span>${c}</span>`).join("");
+  $("rDesc").textContent = T.desc; $("rForca").textContent = T.forca; $("rDesafio").textContent = T.desafio;
+  $("rCheck").innerHTML = T.check.map(c => `<li>${c}</li>`).join("");
+  $("rEx").innerHTML = guardiao(ex);
+  $("rPg").innerHTML = guardiao(pg);
+  $("oTit").textContent = "Deu " + ex.n + " e " + pg.n + ". Quer conhecer a história completa?";
+  $("oCap").innerHTML = "<b>Os capítulos completos de " + esc(ex.n) + " e de " + esc(pg.n) + "</b>";
   history.replaceState(null, "", "#" + ex.s + "+" + pg.s);
   window._res = ex.n + " e " + pg.n;
   mostra("resultado");
 }
 async function compartilhar() {
-  const txt = "No teste dos guardiões deu " + window._res + ". Qual dá o seu?";
+  const txt = "Fiz o teste dos guardiões e deu " + window._res + ". Qual dá o seu?";
   const url = location.href.split("#")[0];
   try {
     if (navigator.share) await navigator.share({ title: "Teste dos guardiões", text: txt, url });
